@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecteur critique</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Palatino', 'Georgia', serif;
+      background: #f9f8f5;
+      color: #333;
+      min-height: 100vh;
+    }
+    
+    .header {
+      padding: 12px 20px;
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .header h1 {
+      font-size: 1.1rem;
+      font-weight: normal;
+      color: #555;
+    }
+    
+    .spacer { flex: 1; }
+    
+    .btn {
+      padding: 8px 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background: #fff;
+      color: #555;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    
+    .btn:hover { background: #f5f5f5; border-color: #999; }
+    
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f0f0eb;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+    
+    .nav span {
+      min-width: 80px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #666;
+    }
+    
+    .para-select {
+      padding: 6px 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: #555;
+      max-width: 250px;
+    }
+    
+    .main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: calc(100vh - 55px);
+    }
+    
+    .panel {
+      padding: 30px;
+      overflow-y: auto;
+    }
+    
+    .panel-left {
+      background: #fff;
+      border-right: 1px solid #e5e5e0;
+    }
+    
+    .panel-right {
+      background: #f9f8f5;
+    }
+    
+    .section-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #999;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    
+    .sentence-id {
+      font-size: 0.75rem;
+      color: #4a6fa5;
+      font-family: monospace;
+      margin-bottom: 8px;
+    }
+    
+    .source-text {
+      font-size: 1.2rem;
+      line-height: 1.9;
+      color: #222;
+      margin-bottom: 30px;
+    }
+    
+    .note-ref {
+      border-bottom: 1px dotted #7a6800;
+      cursor: help;
+    }
+    
+    .note-ref:hover {
+      background: #fffde7;
+    }
+    
+    .note-num {
+      font-size: 0.7em;
+      vertical-align: super;
+      color: #7a6800;
+      font-weight: 600;
+      margin-left: 1px;
+    }
+    
+    .annotations {
+      margin-bottom: 20px;
+    }
+    
+    .annotation {
+      background: #fffef5;
+      border-left: 3px solid #e8d44d;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      border-radius: 0 6px 6px 0;
+    }
+    
+    .annotation-num {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      background: #e8d44d;
+      color: #5a4800;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+    
+    .annotation-segment {
+      font-style: italic;
+      color: #7a6800;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    
+    .annotation-comment {
+      color: #555;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    
+    .translation {
+      background: #fff;
+      border: 1px solid #e8e8e3;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 15px;
+    }
+    
+    .translation-name {
+      font-size: 0.8rem;
+      color: #4a6fa5;
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .translation-text {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #333;
+    }
+    
+    .no-content {
+      color: #bbb;
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+    
+    input[type="file"] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1 id="docTitle">Lecteur critique</h1>
+    
+    <select class="para-select" id="paraSelect" onchange="goToPara(this.value)">
+      <option value="">— Paragraphe —</option>
+    </select>
+    
+    <div class="nav">
+      <button class="btn" onclick="prev()">←</button>
+      <span id="navInfo">— / —</span>
+      <button class="btn" onclick="next()">→</button>
+    </div>
+    
+    <span class="spacer"></span>
+    
+    <button class="btn" onclick="document.getElementById('fileInput').click()">Ouvrir .md</button>
+    <input type="file" id="fileInput" accept=".md,.txt" onchange="loadFile(event)">
+  </div>
+  
+  <div class="main">
+    <div class="panel panel-left" id="leftPanel"></div>
+    <div class="panel panel-right" id="rightPanel"></div>
+  </div>
+
+  <script>
+
+    let doc = null;
+    let sentences = [];
+    let idx = 0;
+    
+    function parse(md) {
+      const result = { title: '', annotator: '', translations: [], paragraphs: [] };
+      
+      const yamlMatch = md.match(/^---\n([\s\S]*?)\n---/);
+      if (yamlMatch) {
+        const yaml = yamlMatch[1];
+        const titleMatch = yaml.match(/title:\s*(.+)/);
+        const annotatorMatch = yaml.match(/annotator:\s*(.+)/);
+        if (titleMatch) result.title = titleMatch[1].trim();
+        if (annotatorMatch) result.annotator = annotatorMatch[1].trim();
+        
+        const transMatches = yaml.matchAll(/-\s*name:\s*(.+)\n\s*lang:\s*(.+)/g);
+        for (const m of transMatches) {
+          result.translations.push({ name: m[1].trim(), lang: m[2].trim() });
+        }
+        
+        md = md.replace(/^---\n[\s\S]*?\n---\n*/, '');
+      }
+      
+      const paraParts = md.split(/^## /m).filter(p => p.trim());
+      
+      for (const paraPart of paraParts) {
+        const lines = paraPart.split('\n');
+        const paraTitle = lines[0].trim();
+        const paraContent = lines.slice(1).join('\n');
+        
+        const para = { title: paraTitle, sentences: [] };
+        const sentParts = paraContent.split(/^### /m).filter(s => s.trim());
+        
+        for (const sentPart of sentParts) {
+          const sentLines = sentPart.split('\n');
+          const sentId = sentLines[0].trim();
+          const sentContent = sentLines.slice(1).join('\n');
+          
+          const sections = sentContent.split(/^#### /m);
+          const source = sections[0].trim();
+          
+          let notes = [];
+          let translations = [];
+          
+          for (let i = 1; i < sections.length; i++) {
+            const secLines = sections[i].split('\n');
+            const secType = secLines[0].trim().toLowerCase();
+            const secContent = secLines.slice(1).join('\n');
+            
+            if (secType === 'notes') {
+              const noteMatches = secContent.matchAll(/>\s*"([^"]+)"\s*—\s*(.+)/g);
+              for (const m of noteMatches) {
+                notes.push({ segment: m[1], comment: m[2].trim() });
+              }
+            } else if (secType === 'traductions' || secType === 'translations') {
+              const transParts = secContent.split(/^##### /m).filter(t => t.trim());
+              for (const tp of transParts) {
+                const tpLines = tp.split('\n');
+                const tName = tpLines[0].trim();
+                const tText = tpLines.slice(1).join('\n').trim();
+                translations.push({ name: tName, text: tText });
+              }
+            }
+          }
+          
+          para.sentences.push({ id: sentId, paraTitle, source, notes, translations });
+        }
+        
+        result.paragraphs.push(para);
+      }
+      
+      return result;
+    }
+    
+    function flattenSentences(doc) {
+      const arr = [];
+      let startIdx = 0;
+      for (const para of doc.paragraphs) {
+        para.startIdx = startIdx;
+        for (const sent of para.sentences) {
+          arr.push(sent);
+        }
+        startIdx += para.sentences.length;
+      }
+      return arr;
+    }
+    
+    function buildParaSelect() {
+      const select = document.getElementById('paraSelect');
+      select.innerHTML = '<option value="">— Paragraphe —</option>';
+      
+      doc.paragraphs.forEach((para, i) => {
+        const opt = document.createElement('option');
+        opt.value = para.startIdx;
+        opt.textContent = para.title;
+        select.appendChild(opt);
+      });
+    }
+    
+    function updateParaSelect() {
+      const select = document.getElementById('paraSelect');
+      let currentParaIdx = 0;
+      
+      for (let i = 0; i < doc.paragraphs.length; i++) {
+        if (idx >= doc.paragraphs[i].startIdx) {
+          currentParaIdx = doc.paragraphs[i].startIdx;
+        }
+      }
+      
+      select.value = currentParaIdx;
+    }
+    
+    function goToPara(startIdx) {
+      if (startIdx === '') return;
+      idx = parseInt(startIdx);
+      render();
+    }
+    
+    function addNoteRefs(source, notes) {
+      let result = esc(source);
+      
+      const sortedNotes = notes.map((n, i) => ({ ...n, num: i + 1 }))
+        .sort((a, b) => b.segment.length - a.segment.length);
+      
+      for (const note of sortedNotes) {
+        const escaped = esc(note.segment);
+        const regex = new RegExp(escapeRegex(escaped), 'g');
+        result = result.replace(regex, 
+          `<span class="note-ref" title="${esc(note.comment)}">${escaped}<sup class="note-num">${note.num}</sup></span>`
+        );
+      }
+      
+      return result;
+    }
+    
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+    
+    function render() {
+      if (!doc || sentences.length === 0) return;
+      
+      const sent = sentences[idx];
+      
+      document.getElementById('docTitle').textContent = doc.title || 'Lecteur critique';
+      document.getElementById('navInfo').textContent = `${idx + 1} / ${sentences.length}`;
+      updateParaSelect();
+      
+      const sourceWithRefs = addNoteRefs(sent.source, sent.notes);
+      
+      let leftHtml = '';
+      leftHtml += `<div class="section-label">Source — ${esc(sent.paraTitle)}</div>`;
+      leftHtml += `<div class="sentence-id">${esc(sent.id)}</div>`;
+      leftHtml += `<div class="source-text">${sourceWithRefs}</div>`;
+      
+      leftHtml += `<div class="section-label">Annotations</div>`;
+      if (sent.notes.length) {
+        leftHtml += '<div class="annotations">';
+        sent.notes.forEach((note, i) => {
+          leftHtml += `<div class="annotation">
+            <span class="annotation-num">${i + 1}</span>
+            <span class="annotation-segment">"${esc(note.segment)}"</span>
+            <div class="annotation-comment">${esc(note.comment)}</div>
+          </div>`;
+        });
+        leftHtml += '</div>';
+      } else {
+        leftHtml += '<p class="no-content">Aucune annotation</p>';
+      }
+      
+      document.getElementById('leftPanel').innerHTML = leftHtml;
+      
+      let rightHtml = `<div class="section-label">Traductions</div>`;
+      if (sent.translations.length) {
+        for (const trans of sent.translations) {
+          rightHtml += `<div class="translation">
+            <div class="translation-name">${esc(trans.name)}</div>
+            <div class="translation-text">${esc(trans.text)}</div>
+          </div>`;
+        }
+      } else {
+        rightHtml += '<p class="no-content">Aucune traduction</p>';
+      }
+      
+      document.getElementById('rightPanel').innerHTML = rightHtml;
+    }
+    
+    function esc(str) {
+      return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    
+    function prev() {
+      if (idx > 0) { idx--; render(); }
+    }
+    
+    function next() {
+      if (idx < sentences.length - 1) { idx++; render(); }
+    }
+    
+    function loadFile(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = x => {
+        try {
+          doc = parse(x.target.result);
+          sentences = flattenSentences(doc);
+          idx = 0;
+          buildParaSelect();
+          render();
+        } catch(err) {
+          alert("Erreur de lecture : " + err.message);
+        }
+      };
+      r.readAsText(f);
+    }
+    
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') prev();
+      if (e.key === 'ArrowRight') next();
+    });
+    
+    // Load mock on start
+    doc = parse(mockMarkdown);
+    sentences = flattenSentences(doc);
+    buildParaSelect();
+    render();
+  </script>
+</body>
+</html>
