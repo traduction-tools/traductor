@@ -265,13 +265,17 @@ input[type="file"] { display: none; }
   border-top: 1px solid #eeeee8;
 }
 
+.translator-group {
+  margin : 1em;
+}
+
 .section-label {
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: #999;
-  margin-bottom: calc(10px * var(--space-scale));
+  color: #6c6969;
   font-weight: 600;
+  margin-bottom : 0.5em;
 }
 
 .sentence-id {
@@ -289,34 +293,35 @@ input[type="file"] { display: none; }
 
 .translations {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;   /* pas d'etirement : sinon les cartes s'alignent en colonnes */
-  gap: calc(8px * var(--space-scale));
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(6px * var(--space-scale));
+  background: #fff;
+  border-radius: 1em;
+  padding : 1em;
 }
 
 .translation {
-  flex: 0 1 auto;            /* largeur = celle du texte, ni grandit ni ne s'aligne */
-  max-width: 30vw;
-  min-height: calc(6.4rem * var(--font-scale));
-  background: #fff;
-  border: 1px solid #e8e8e3;
-  border-left: 3px solid var(--accent-line);
-  border-radius: 8px;
-  padding: calc(8px * var(--space-scale)) calc(8px * var(--space-scale));
+  flex: 0 1 auto;
+  /* background: #fff; */
+  /* border-left: 2px solid var(--accent-line); */
+  display: flex;
+  align-items: baseline;
+  gap: calc(8px * var(--space-scale));
 }
 
-.translation-name {
+.translation-id {
   font-size: 0.8rem;
   color: var(--accent-deep);
   font-weight: 600;
-  margin-bottom: calc(4px * var(--space-scale));
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  flex-shrink: 0;
 }
 
 .translation-text {
   font-size: calc(1rem * var(--font-scale));
-  line-height: 1.5;
+  line-height: 1.2;
   color: #333;
 }
 
@@ -338,4 +343,48 @@ input[type="file"] { display: none; }
   font-size: 0.95rem;
   line-height: 1.7;
   max-width: 40ch;
+}
+
+.site-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff; /* ou la couleur de fond de ton app */
+  border-top: 1px solid #e8e8e3;
+  padding: calc(8px * var(--space-scale, 1)) calc(16px * var(--space-scale, 1));
+  font-size: 0.75rem;
+  color: #666;
+  z-index: 100;
+}
+
+.footer-licenses {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(6px * var(--space-scale, 1));
+  justify-content: center;
+}
+
+.footer-item a {
+  color: var(--accent-deep, #333);
+  text-decoration: none;
+}
+
+.footer-item a:hover {
+  text-decoration: underline;
+}
+
+.footer-repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gitlab-icon {
+  flex-shrink: 0;
+}
+
+.footer-sep {
+  color: #ccc;
 }
