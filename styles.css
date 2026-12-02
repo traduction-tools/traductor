@@ -298,7 +298,7 @@ input[type="file"] { display: none; }
   gap: calc(6px * var(--space-scale));
   background: #fff;
   border-radius: 1em;
-  padding : 1em;
+  padding : 0.5em 1em 0.5em 1em;
 }
 
 .translation {
