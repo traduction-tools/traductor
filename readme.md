@@ -1,12 +1,12 @@
 # Éditeur critique 
 
-Ce petit outil javascript vanille est né d'une sympathique rencontre entre Simon Apartis, responsable d'accompagnement informatique au CIS, philosophe de formation, et Valentin Kretz, professeur de philosophie et doctorant en littérature, études germaniques et philosophie (voir plus [ci-dessous](#%F0%9F%91%A5-Cr%C3%A9dits-amp-attribution)) à l'occasion des [rencontres interdisciplinaires de la jeune recherche franco-allemande](https://ifra-francfort.fr/fr/fr/rencontre-interdisciplinaire-de-la-jeune-recherche-franco-allemande) qui se sont tenues à Paris les 22 et 23 janvier 2026. 
+Ce petit outil javascript vanille est né d'une sympathique rencontre entre Simon Apartis, responsable d'accompagnement informatique au CIS, philosophe de formation, et Valentin Kretz, professeur de philosophie et doctorant en littérature, études germaniques et philosophie (voir plus [ci-dessous](#%F0%9F%91%A5-Cr%C3%A9dits-amp-attribution)) à l'occasion des [rencontres interdisciplinaires de la jeune recherche franco-allemande](https://ifra-francfort.fr/fr/fr/rencontre-interdisciplinaire-de-la-jeune-recherche-franco-allemande) du CIERA, qui se sont tenues à Paris les 22 et 23 janvier 2026. 
 
-Dans le cadre d'un travail doctoral sur l'épistémologie de la traduction de textes des sciences humaines et sociales, Valentin traduit un texte majeur de Benjamin, *Die Aufgabe des Übersetzers*, initialement publié par Benjamin comme "Vor-wort" de sa traduction des *Tableaux Parisiens* de Baudelaire. Texte canonique s'il en est, que nombre traducteurs ont tâché de traduire... Il fallait donc pouvoir comparer plusieurs dizaines de traductions d'un seul coup d'oeil.
+Dans le cadre d'un travail doctoral sur l'épistémologie de la traduction des textes clefs de sciences humaines et sociales, Valentin retraduit et compare *Beantwortung der Frage: Was ist Aufklärung* de I. Kant et *Die Aufgabe des Übersetzers* de W. Benjamin. Raison pour laquelle il lui fallait pouvoir comparer plusieurs dizaines de traductions d'un seul coup d'œil.
 
 En recourant intelligemment à l'IA et ses compétences de développeur web, Simon lui a proposé de développer une interface pour comparer plusieurs traductions d'un même texte source, phrase par phrase, généré en parsant un fichier markdown qui suive la micro-syntaxe la plus simple possible.
 
-La logique de parsing et d'affichage ont été concues selon le même principe de simplicité et de rapidité : une page web statique, écrite en javascript vanille seulement, sans dépendance, ni build, ni framework; et donc faciles à moduler et à faire évoluer. 
+La logique de parsing et d'affichage ont été conçues selon le même principe de simplicité et de rapidité : une page web statique, écrite en javascript vanille seulement, sans dépendance, ni build, ni framework ; dès lors faciles à moduler et à faire évoluer. 
 
 ## ✨ Fonctionnalités
 
